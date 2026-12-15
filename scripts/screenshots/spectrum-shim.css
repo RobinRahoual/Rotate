@@ -1,0 +1,69 @@
+/*
+ * Imitation des composants Spectrum de UXP (thème sombre de Premiere) pour
+ * afficher le panneau dans un navigateur ordinaire, le temps des captures.
+ * Utilisé uniquement par scripts/screenshots : n'est pas livré avec le plugin.
+ */
+@font-face { font-family: "Panel"; src: url("/__fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Panel"; src: url("/__fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Panel"; src: url("/__fonts/source-sans-3-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+html, body { background: #1e1e1e; font-family: "Panel", "DejaVu Sans", "Inter", sans-serif; font-size: 13px; -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+
+sp-body { display: block; color: #cfcfcf; font-size: 14px; line-height: 1.35; margin: 2px 0; }
+sp-body[size="XS"] { font-size: 12px; }
+sp-body[size="S"] { font-size: 14px; }
+sp-detail { font-size: 11.5px; letter-spacing: 0.06em; color: #9a9a9a; font-weight: 600; }
+
+sp-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 18px;
+  border-radius: 16px; border: 2px solid transparent; font-size: 15px; color: #fff; cursor: default; user-select: none;
+}
+sp-button[variant="cta"] { background: #1473e6; }
+sp-button[variant="secondary"] { border-color: #8a8a8a; color: #e3e3e3; background: transparent; }
+sp-button[disabled] { background: #353535; color: #707070; border-color: transparent; }
+
+sp-action-button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 11px; border-radius: 4px;
+  border: 1px solid #4a4a4a; background: #262626; color: #d9d9d9; font-size: 14px; user-select: none; white-space: nowrap;
+}
+sp-action-button[quiet] { border-color: transparent; background: transparent; }
+sp-action-button[disabled] { color: #6a6a6a; background: #2a2a2a; border-color: transparent; }
+sp-action-button[quiet][disabled] { background: transparent; }
+sp-action-button > [slot="icon"] { display: flex; color: #d9d9d9; }
+
+sp-checkbox, sp-radio { display: inline-flex; align-items: center; color: #d6d6d6; font-size: 14px; line-height: 20px; }
+sp-checkbox::before {
+  content: ""; flex: none; width: 16px; height: 16px; margin-right: 10px; border: 2px solid #b8b8b8; border-radius: 2px;
+}
+sp-checkbox[checked]::before {
+  content: "✓"; background: #e3e3e3; border-color: #e3e3e3; color: #1e1e1e; font-size: 11px; font-weight: 700;
+  line-height: 12px; text-align: center;
+}
+sp-radio-group { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0; }
+sp-radio-group[column] { flex-direction: column; gap: 6px; }
+sp-radio::before {
+  content: ""; flex: none; width: 16px; height: 16px; margin-right: 10px; border: 2px solid #b8b8b8; border-radius: 50%;
+}
+sp-radio[checked]::before { border: 4px solid #e3e3e3; }
+
+sp-progressbar {
+  display: block; height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, #4b9cf5 var(--v, 0%), #4a4a4a var(--v, 0%));
+}
+sp-progressbar.hidden { display: none; }
+
+/* Fenêtres modales UXP */
+dialog {
+  border: none; border-radius: 6px; padding: 0; background: #2b2b2b; color: #d6d6d6;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); font-family: "Panel", sans-serif;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog .uxp-title { padding: 10px 16px 0; font-size: 15px; font-weight: 600; color: #e8e8e8; }
+dialog .uxp-content { padding: 10px 16px 16px; height: calc(100% - 34px); }
+
+/* Les zones défilantes ne prennent pas le focus dans Premiere. */
+:focus, :focus-visible { outline: none; }
+/* Icônes de l'état (◐ ✓ ⚠ ✕) : police qui les contient. */
+.status-icon { font-family: "DejaVu Sans", sans-serif; }
+dialog { font-family: "Panel", "DejaVu Sans", sans-serif; }

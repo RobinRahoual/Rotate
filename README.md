@@ -7,6 +7,48 @@ sans ré-export, sans doublon de fichier et sans perte de qualité.
 
 **[⬇ Télécharger Rotate](https://github.com/RobinRahoual/Rotate/releases/latest)** — fichier `.ccx`, double-clic pour l'installer.
 
+<p align="center">
+  <img src="docs/screenshots/panneau.png" width="360" alt="Le panneau Rotate dans Premiere Pro, après avoir tourné 12 rushs">
+</p>
+
+## En images
+
+Un clic sur **Tourner en vertical** : le plugin analyse la sélection, montre l'avancement rush par rush
+(avec le temps restant), puis le bilan.
+
+<p align="center">
+  <img src="docs/screenshots/progression.png" width="360" alt="Rotation en cours : 7 rushs sur 12, temps restant estimé">
+</p>
+
+Avant de toucher à quoi que ce soit, l'**aperçu** liste les rushs avec leur sens actuel : tu décoches ceux
+à garder tels quels, ceux qui sont déjà verticaux sont repérés.
+
+<p align="center">
+  <img src="docs/screenshots/apercu.png" width="440" alt="Fenêtre d'aperçu : 10 rushs à tourner, 2 déjà dans le bon sens">
+</p>
+
+Pour une lecture fluide, le plugin crée des **proxys verticaux** avec Media Encoder, en arrière-plan,
+et les attache tout seul à chaque clip.
+
+<p align="center">
+  <img src="docs/screenshots/proxys.png" width="360" alt="Proxys verticaux en cours dans Media Encoder : 3 sur 12 prêts">
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/reduit.png" width="360" alt="Mode réduit : seulement le bouton principal et l'état"><br>
+      <b>Mode réduit</b> : rien que l'essentiel, pour un panneau tout petit.
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mise-a-jour.png" width="360" alt="Bandeau signalant une nouvelle version"><br>
+      <b>Mises à jour</b> : le plugin te prévient quand une nouvelle version sort.
+    </td>
+  </tr>
+</table>
+
+<sub>Images générées à partir du code du panneau (`npm run screenshots`), avec les données d'un projet d'exemple.</sub>
+
 ## Comment ça marche
 
 Un fichier MP4/MOV contient, dans son en-tête, une petite **matrice d'affichage** (36 octets) qui dit au
@@ -240,6 +282,7 @@ Le préréglage des proxys est recréé automatiquement s'il ne fonctionne plus.
 ```bash
 npm test          # nécessite Node 18+ et ffmpeg/ffprobe
 npm run package   # fabrique dist/Rotate-<version>.ccx
+npm run screenshots  # régénère les images du README (Playwright + ffmpeg)
 ```
 
 ### Publier une nouvelle version
@@ -271,5 +314,7 @@ plugin/
   src/updates.js       vérification des nouvelles versions sur GitHub
   assets/done.mp4      son de fin (0,7 s)
   assets/calibration.mp4  vidéo de 1 s (4 Ko) pour l'encodage test du préréglage
+scripts/screenshots/   banc de capture des images du README (panneau réel + Premiere simulé)
+docs/screenshots/      images du README
   test/                tests Node + ffmpeg
 ```
